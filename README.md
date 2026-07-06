@@ -2,7 +2,7 @@
 
 Minimal reproduction: [`ComposablePreview.previewIndexDisplayName`](https://github.com/sergio-sastre/ComposablePreviewScanner) is `null` unless the `@PreviewParameter` provider declares `getDisplayName(index: Int)` **directly on the concrete class** with an **exactly nullable** `String?` return type.
 
-<!-- TODO: link the upstream issue and PR once filed -->
+Upstream: issue [sergio-sastre/ComposablePreviewScanner#135](https://github.com/sergio-sastre/ComposablePreviewScanner/issues/135) · fix PR [sergio-sastre/ComposablePreviewScanner#136](https://github.com/sergio-sastre/ComposablePreviewScanner/pull/136)
 
 ## The bug
 
