@@ -26,16 +26,16 @@ android {
     }
 }
 
-// Default: the latest release from Maven Central, which exhibits the bug.
+// Default: 0.9.0, the release that exhibits the bug.
 //
-// -Pfixed: resolve a patched scanner instead. By default that is the JitPack build of the
-//          fix commit on the fork; pass -PfixedCoordinates=... to override, e.g. with the
-//          coordinates produced by `./gradlew publishToMavenLocal` in a local clone of the
-//          patched scanner (see README).
+// -Pfixed: resolve 0.9.1 instead — the release containing the fix (sergio-sastre/
+//          ComposablePreviewScanner#136). Pass -PfixedCoordinates=... to override, e.g. with a
+//          JitPack commit build or the coordinates produced by `./gradlew publishToMavenLocal`
+//          in a local clone (see README).
 val scannerCoordinates: String =
     if (project.hasProperty("fixed")) {
         project.findProperty("fixedCoordinates")?.toString()
-            ?: "com.github.zaburen.ComposablePreviewScanner:android:10b2f9015b"
+            ?: "io.github.sergio-sastre.ComposablePreviewScanner:android:0.9.1"
     } else {
         "io.github.sergio-sastre.ComposablePreviewScanner:android:0.9.0"
     }

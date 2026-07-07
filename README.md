@@ -4,6 +4,8 @@ Minimal reproduction: [`ComposablePreview.previewIndexDisplayName`](https://gith
 
 Upstream: issue [sergio-sastre/ComposablePreviewScanner#135](https://github.com/sergio-sastre/ComposablePreviewScanner/issues/135) · fix PR [sergio-sastre/ComposablePreviewScanner#136](https://github.com/sergio-sastre/ComposablePreviewScanner/pull/136)
 
+> ✅ **Fixed in [0.9.1](https://github.com/sergio-sastre/ComposablePreviewScanner/releases/tag/0.9.1)** (released 2026-07-06). The default build still pins 0.9.0 to keep demonstrating the bug; `-Pfixed` now resolves the official 0.9.1 from Maven Central and all 4 tests pass.
+
 ## The bug
 
 `ComposablePreviewWithPreviewParameterMapper` ([source](https://github.com/sergio-sastre/ComposablePreviewScanner/blob/master/core/src/main/java/sergio/sastre/composable/preview/scanner/core/preview/mappers/ComposablePreviewWithPreviewParameterMapper.kt)) resolves the provider's `getDisplayName` via:
@@ -61,13 +63,13 @@ The proposed fix (two lines in `getDisplayNameFunction()` / its call site):
 - `declaredMemberFunctions` → `memberFunctions` — kotlin-reflect returns the most-derived override, and the function is invoked on the instance anyway, so inherited implementations resolve correctly.
 - Drop the `isMarkedNullable` constraint on the return type — accept non-null `String` as well.
 
-### Option 1 — JitPack build of the fix commit
+### Option 1 — the official 0.9.1 release
 
 ```
 ./gradlew :app:testDebugUnitTest -Pfixed
 ```
 
-This resolves `com.github.zaburen.ComposablePreviewScanner:android:10b2f9015b` (the fix commit on [the fork](https://github.com/zaburen/ComposablePreviewScanner)) from JitPack.
+This resolves `io.github.sergio-sastre.ComposablePreviewScanner:android:0.9.1` — the release containing the fix — from Maven Central. (Before 0.9.1 existed, the same was verified against the JitPack build of the fix commit: `-PfixedCoordinates=com.github.zaburen.ComposablePreviewScanner:android:10b2f9015b`.)
 
 ### Option 2 — build the fix locally
 
